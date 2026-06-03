@@ -68,7 +68,7 @@ abstract contract RolesConfiguration {
                 adminRole: _ADMIN_ROLE,
                 guardianRole: GUARDIAN_ROLE,
                 executionDelay: 0 // Pausing should be immediate
-            });
+             });
         } else if (role == ADMIN_UPGRADER_ROLE) {
             return RoleConfig({ adminRole: _ADMIN_ROLE, guardianRole: GUARDIAN_ROLE, executionDelay: 2 days });
         } else if (role == ST_LP_ROLE || role == JT_LP_ROLE) {
@@ -76,74 +76,73 @@ abstract contract RolesConfiguration {
                 adminRole: LP_ROLE_ADMIN_ROLE, // LP admin can manage LP roles
                 guardianRole: GUARDIAN_ROLE,
                 executionDelay: 0 // LP operations should be immediate
-            });
+             });
         } else if (role == LP_ROLE_ADMIN_ROLE) {
             return RoleConfig({
                 adminRole: _ADMIN_ROLE,
                 guardianRole: GUARDIAN_ROLE,
                 executionDelay: 0 // LP admin operations should be immediate
-            });
+             });
         } else if (role == SYNC_ROLE) {
             return RoleConfig({
                 adminRole: _ADMIN_ROLE,
                 guardianRole: GUARDIAN_ROLE,
                 executionDelay: 0 // Sync operations should be immediate
-            });
+             });
         } else if (role == ADMIN_KERNEL_ROLE) {
             return RoleConfig({
                 adminRole: _ADMIN_ROLE,
                 guardianRole: GUARDIAN_ROLE,
                 executionDelay: 2 days // Kernel admin operations require delay
-            });
+             });
         } else if (role == ADMIN_ACCOUNTANT_ROLE) {
             return RoleConfig({
                 adminRole: _ADMIN_ROLE,
                 guardianRole: GUARDIAN_ROLE,
                 executionDelay: 2 days // Accountant admin operations require delay
-            });
+             });
         } else if (role == ADMIN_PROTOCOL_FEE_SETTER_ROLE) {
             return RoleConfig({
                 adminRole: _ADMIN_ROLE,
                 guardianRole: GUARDIAN_ROLE,
                 executionDelay: 2 days // Fee changes require delay
-            });
+             });
         } else if (role == ADMIN_ORACLE_QUOTER_ROLE) {
             return RoleConfig({
                 adminRole: _ADMIN_ROLE,
                 guardianRole: GUARDIAN_ROLE,
                 executionDelay: 0 // Oracle updates should be immediate
-            });
+             });
         } else if (role == GUARDIAN_ROLE) {
             return RoleConfig({
                 adminRole: _ADMIN_ROLE,
                 guardianRole: _ADMIN_ROLE, // Only admin can cancel guardian operations
                 executionDelay: 0 // Guardian operations should be immediate
-            });
+             });
         } else if (role == DEPLOYER_ROLE) {
-            return
-                RoleConfig({
-                    adminRole: DEPLOYER_ROLE_ADMIN_ROLE,
-                    guardianRole: GUARDIAN_ROLE,
-                    executionDelay: 0 // Deployer operations should be immediate
-                });
+            return RoleConfig({
+                adminRole: DEPLOYER_ROLE_ADMIN_ROLE,
+                guardianRole: GUARDIAN_ROLE,
+                executionDelay: 0 // Deployer operations should be immediate
+             });
         } else if (role == DEPLOYER_ROLE_ADMIN_ROLE) {
             return RoleConfig({
                 adminRole: _ADMIN_ROLE,
                 guardianRole: GUARDIAN_ROLE,
                 executionDelay: 0 // Deployer admin operations should be immediate
-            });
+             });
         } else if (role == TRANSFER_AGENT_ROLE) {
             return RoleConfig({
                 adminRole: _ADMIN_ROLE,
                 guardianRole: _ADMIN_ROLE, // Only admin can cancel transfer agent operations
                 executionDelay: 0 // Seizures and freezes must be immediate
-            });
+             });
         } else if (role == BURNER_ROLE) {
             return RoleConfig({
                 adminRole: _ADMIN_ROLE,
                 guardianRole: _ADMIN_ROLE, // Only admin can cancel burner operations
                 executionDelay: 0 // Burner operations should be immediate
-            });
+             });
         } else {
             revert UNKNOWN_ROLE(role);
         }

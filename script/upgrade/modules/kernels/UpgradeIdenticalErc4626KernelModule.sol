@@ -2,9 +2,8 @@
 pragma solidity ^0.8.28;
 
 import { IRoycoKernel } from "../../../../src/interfaces/IRoycoKernel.sol";
-import {
-    Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel
-} from "../../../../src/kernels/Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel.sol";
+import { Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel } from
+    "../../../../src/kernels/Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel.sol";
 
 import { UpgradeKernelBaseModule } from "./UpgradeKernelBaseModule.sol";
 
@@ -14,6 +13,7 @@ interface IChainlinkQuoter {
         address oracle;
         uint48 stalenessThresholdSeconds;
     }
+
     function getChainlinkOracleConfiguration() external pure returns (ChainlinkOracleConfig memory);
     function getStoredConversionRateWAD() external view returns (uint256);
 }

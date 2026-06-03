@@ -17,3 +17,8 @@
 	path = lib/openzeppelin-contracts-v4
 	url = https://github.com/openzeppelin/openzeppelin-contracts
 	branch = release-v4.9
+[submodule "lib/balancer-v3-monorepo"]
+	path = lib/balancer-v3-monorepo
+	url = https://github.com/balancer/balancer-v3-monorepo
+	# Pinned to commit 80fd29ce4eb627139694db7fef5aba355759d303 (2026-05-21). The pin is recorded by the gitlink in
+	# the index; run the formalization commands in docs/dusk-balancer-implementation-validation.md to register it.

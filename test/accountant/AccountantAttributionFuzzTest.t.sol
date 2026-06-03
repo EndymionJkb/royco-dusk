@@ -299,4 +299,3 @@ contract AccountantAttributionFuzzTest is BaseTest {
         IdenticalAssetsOracleQuoter(address(KERNEL)).setConversionRate(next, false);
     }
 }
-

@@ -2,6 +2,9 @@
   "lib/Pendle-SY-Public": {
     "rev": "73676d931102a369a978a713abfd0b48e3e34361"
   },
+  "lib/balancer-v3-monorepo": {
+    "rev": "80fd29ce4eb627139694db7fef5aba355759d303"
+  },
   "lib/forge-std": {
     "tag": {
       "name": "v1.15.0",

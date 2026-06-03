@@ -55,7 +55,7 @@ contract InfiniFi_liUSD_4w_Test is Locked_iUSD_TestBase {
             stAsset: LIUSD_4W,
             jtAsset: LIUSD_4W,
             initialFunding: 1_000_000e18 // 1M liUSD-4w
-        });
+         });
     }
 
     /// @notice Returns the InfiniFi gateway address

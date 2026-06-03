@@ -261,13 +261,12 @@ contract RoycoEntryPointMockTest is Test, RolesConfiguration {
         vm.startPrank(userA);
         asset.approve(address(entryPoint), depositAmount);
 
-        (uint256 nonce,) =
-            entryPoint.requestDeposit(
-                address(stTranche),
-                toTrancheUnits(depositAmount),
-                userA,
-                type(uint64).max // Disable executor execution
-            );
+        (uint256 nonce,) = entryPoint.requestDeposit(
+            address(stTranche),
+            toTrancheUnits(depositAmount),
+            userA,
+            type(uint64).max // Disable executor execution
+        );
         vm.stopPrank();
 
         // Warp past delay
@@ -600,13 +599,12 @@ contract RoycoEntryPointMockTest is Test, RolesConfiguration {
         // Request redemption without bonus (self-execution)
         vm.startPrank(userA);
         stTranche.approve(address(entryPoint), sharesToRedeem);
-        (uint256 nonce,) =
-            entryPoint.requestRedemption(
-                address(stTranche),
-                sharesToRedeem,
-                userA,
-                0 // No bonus - simpler flow that doesn't require kernel
-            );
+        (uint256 nonce,) = entryPoint.requestRedemption(
+            address(stTranche),
+            sharesToRedeem,
+            userA,
+            0 // No bonus - simpler flow that doesn't require kernel
+        );
         vm.stopPrank();
 
         uint256 userAssetsBefore = asset.balanceOf(userA);
@@ -819,7 +817,10 @@ contract RoycoEntryPointMockTest is Test, RolesConfiguration {
 
         IRoycoEntryPoint.TrancheConfig[] memory configs = new IRoycoEntryPoint.TrancheConfig[](1);
         configs[0] = IRoycoEntryPoint.TrancheConfig({
-            enabled: false, yieldRecipient: IRoycoEntryPoint.AccruedYieldRecipient.PROTOCOL, depositDelaySeconds: 2 days, redemptionDelaySeconds: 3 days
+            enabled: false,
+            yieldRecipient: IRoycoEntryPoint.AccruedYieldRecipient.PROTOCOL,
+            depositDelaySeconds: 2 days,
+            redemptionDelaySeconds: 3 days
         });
 
         vm.prank(owner);
@@ -860,7 +861,10 @@ contract RoycoEntryPointMockTest is Test, RolesConfiguration {
 
         IRoycoEntryPoint.TrancheConfig[] memory configs = new IRoycoEntryPoint.TrancheConfig[](1);
         configs[0] = IRoycoEntryPoint.TrancheConfig({
-            enabled: false, yieldRecipient: IRoycoEntryPoint.AccruedYieldRecipient.PROTOCOL, depositDelaySeconds: 2 days, redemptionDelaySeconds: 3 days
+            enabled: false,
+            yieldRecipient: IRoycoEntryPoint.AccruedYieldRecipient.PROTOCOL,
+            depositDelaySeconds: 2 days,
+            redemptionDelaySeconds: 3 days
         });
 
         vm.prank(userA);
@@ -875,7 +879,10 @@ contract RoycoEntryPointMockTest is Test, RolesConfiguration {
 
         IRoycoEntryPoint.TrancheConfig[] memory configs = new IRoycoEntryPoint.TrancheConfig[](1);
         configs[0] = IRoycoEntryPoint.TrancheConfig({
-            enabled: false, yieldRecipient: IRoycoEntryPoint.AccruedYieldRecipient.PROTOCOL, depositDelaySeconds: 2 days, redemptionDelaySeconds: 3 days
+            enabled: false,
+            yieldRecipient: IRoycoEntryPoint.AccruedYieldRecipient.PROTOCOL,
+            depositDelaySeconds: 2 days,
+            redemptionDelaySeconds: 3 days
         });
 
         vm.prank(owner);

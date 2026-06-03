@@ -9,9 +9,8 @@ import { MarketDeploymentConfig } from "../../../../script/config/MarketDeployme
 import { IRoycoFactory } from "../../../../src/interfaces/IRoycoFactory.sol";
 import { IAddressList } from "../../../../src/interfaces/external/apyx/IAddressList.sol";
 import { IApyUSD } from "../../../../src/interfaces/external/apyx/IApyUSD.sol";
-import {
-    Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel
-} from "../../../../src/kernels/Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel.sol";
+import { Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel } from
+    "../../../../src/kernels/Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel.sol";
 import { apyUSD_ST_JT_SharePriceToChainlinkOracle_Kernel } from "../../../../src/kernels/apyUSD_ST_JT_SharePriceToChainlinkOracle_Kernel.sol";
 import { NAV_UNIT, TRANCHE_UNIT, toTrancheUnits } from "../../../../src/libraries/Units.sol";
 
@@ -44,14 +43,13 @@ contract apyUSD_apyUSD_Test is YieldBearingERC4626_ChainlinkOracle_TestBase {
 
     /// @notice Returns the test configuration for apyUSD
     function getTestConfig() public pure override returns (TestConfig memory) {
-        return
-            TestConfig({
-                forkBlock: 24_836_062,
-                forkRpcUrlEnvVar: "MAINNET_RPC_URL",
-                stAsset: APYUSD,
-                jtAsset: APYUSD,
-                initialFunding: 1_000_000e18 // 1M apyUSD
-            });
+        return TestConfig({
+            forkBlock: 24_836_062,
+            forkRpcUrlEnvVar: "MAINNET_RPC_URL",
+            stAsset: APYUSD,
+            jtAsset: APYUSD,
+            initialFunding: 1_000_000e18 // 1M apyUSD
+         });
     }
 
     /// @notice Returns the Chainlink oracle address from the deployed kernel configuration
@@ -73,7 +71,9 @@ contract apyUSD_apyUSD_Test is YieldBearingERC4626_ChainlinkOracle_TestBase {
         // suite can read the live oracle without tripping STALE_PRICE.
         marketConfig.kernelSpecificParams = abi.encode(
             DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                initialConversionRateWAD: 0, baseAssetToNavAssetOracle: 0x2037a5Eb67aa9B2FBF50042B724D8c4dB80F23b4, stalenessThresholdSeconds: 365 days
+                initialConversionRateWAD: 0,
+                baseAssetToNavAssetOracle: 0x2037a5Eb67aa9B2FBF50042B724D8c4dB80F23b4,
+                stalenessThresholdSeconds: 365 days
             })
         );
 

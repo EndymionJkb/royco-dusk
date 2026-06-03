@@ -37,7 +37,7 @@ contract MorphoV1_SmokehouseUSDC is DisabledChainlinkOracle_ERC4626_TestBase {
             stAsset: SMOKEHOUSE_USDC_ADDRESS,
             jtAsset: SMOKEHOUSE_USDC_ADDRESS,
             initialFunding: 1_000_000_000e18 // 1B SmokehouseUSDC
-        });
+         });
     }
 
     // ═══════════════════════════════════════════════════════════════════════════

@@ -530,7 +530,12 @@ abstract contract RoycoKernel is IRoycoKernel, RoycoBase, ReentrancyGuardTransie
     }
 
     /// @inheritdoc IRoycoKernel
-    function preTrancheBalanceUpdateHook(address _caller, address _from, address _to, uint256 _value)
+    function preTrancheBalanceUpdateHook(
+        address _caller,
+        address _from,
+        address _to,
+        uint256 _value
+    )
         external
         override(IRoycoKernel)
         onlyTranche
@@ -671,7 +676,14 @@ abstract contract RoycoKernel is IRoycoKernel, RoycoBase, ReentrancyGuardTransie
      * @param _stEffectiveNAV The senior tranche's effective NAV used to calculate shares to mint
      * @param _jtEffectiveNAV The junior tranche's effective NAV used to calculate shares to mint
      */
-    function _collectProtocolFees(NAV_UNIT _stProtocolFeeAccrued, NAV_UNIT _jtProtocolFeeAccrued, NAV_UNIT _stEffectiveNAV, NAV_UNIT _jtEffectiveNAV) internal {
+    function _collectProtocolFees(
+        NAV_UNIT _stProtocolFeeAccrued,
+        NAV_UNIT _jtProtocolFeeAccrued,
+        NAV_UNIT _stEffectiveNAV,
+        NAV_UNIT _jtEffectiveNAV
+    )
+        internal
+    {
         if (_stProtocolFeeAccrued != ZERO_NAV_UNITS || _jtProtocolFeeAccrued != ZERO_NAV_UNITS) {
             RoycoKernelState storage $ = _getRoycoKernelStorage();
             address protocolFeeRecipient = $.protocolFeeRecipient;
@@ -692,7 +704,10 @@ abstract contract RoycoKernel is IRoycoKernel, RoycoBase, ReentrancyGuardTransie
      * @param _state The synced NAV, impermanent loss, and fee accounting containing all mark to market accounting data
      * @return claims The cumulative asset claims that the specified tranche is entitled to
      */
-    function _deriveTrancheAssetClaims(TrancheType _trancheType, SyncedAccountingState memory _state)
+    function _deriveTrancheAssetClaims(
+        TrancheType _trancheType,
+        SyncedAccountingState memory _state
+    )
         internal
         view
         virtual

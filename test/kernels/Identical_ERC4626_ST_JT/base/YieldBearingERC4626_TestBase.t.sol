@@ -433,7 +433,13 @@ abstract contract YieldBearingERC4626_TestBase is AbstractKernelTestSuite {
     }
 
     /// @notice Tests mixed direction: share price UP + stored rate DOWN, verifies exact rate calculations
-    function testFuzz_combined_mixedDirection_sharePriceUp_storedRateDown(uint256 _jtAmount, uint256 _sharePriceYieldBps, uint256 _storedRateLossBps) external {
+    function testFuzz_combined_mixedDirection_sharePriceUp_storedRateDown(
+        uint256 _jtAmount,
+        uint256 _sharePriceYieldBps,
+        uint256 _storedRateLossBps
+    )
+        external
+    {
         _jtAmount = bound(_jtAmount, _minDepositAmount(), config.initialFunding / 10);
         _sharePriceYieldBps = bound(_sharePriceYieldBps, 100, 500); // 1% to 5% yield
         _storedRateLossBps = bound(_storedRateLossBps, 10, 100); // 0.1% to 1% loss
@@ -465,7 +471,13 @@ abstract contract YieldBearingERC4626_TestBase is AbstractKernelTestSuite {
     }
 
     /// @notice Tests mixed direction: share price DOWN + stored rate UP, verifies exact rate calculations
-    function testFuzz_combined_mixedDirection_sharePriceDown_storedRateUp(uint256 _jtAmount, uint256 _sharePriceLossBps, uint256 _storedRateYieldBps) external {
+    function testFuzz_combined_mixedDirection_sharePriceDown_storedRateUp(
+        uint256 _jtAmount,
+        uint256 _sharePriceLossBps,
+        uint256 _storedRateYieldBps
+    )
+        external
+    {
         _jtAmount = bound(_jtAmount, _minDepositAmount(), config.initialFunding / 10);
         _sharePriceLossBps = bound(_sharePriceLossBps, 10, 100); // 0.1% to 1% loss
         _storedRateYieldBps = bound(_storedRateYieldBps, 100, 500); // 1% to 5% yield

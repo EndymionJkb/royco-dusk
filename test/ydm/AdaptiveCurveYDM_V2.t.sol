@@ -1102,7 +1102,7 @@ contract AdaptiveCurveYDM_V2Test is BaseTest {
             testYdm.initializeYDMForMarket(0.8e18, 0.9e18, uint64(WAD), DEFAULT_SPEED); // Near max
         } else {
             testYdm.initializeYDMForMarket(0, uint64(MIN_JT_YIELD_SHARE_AT_TARGET_WAD), uint64(WAD), DEFAULT_SPEED); // At
-            // min
+                // min
         }
 
         testYdm.jtYieldShare(MarketState.PERPETUAL, stRawNAV, jtRawNAV, betaWAD, coverageWAD, jtEffectiveNAV);

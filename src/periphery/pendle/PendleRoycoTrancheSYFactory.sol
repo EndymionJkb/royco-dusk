@@ -75,9 +75,8 @@ contract PendleRoycoTrancheSYFactory {
         );
 
         // Deploy the tranche SY proxy: Pendle requires the v4.9.3 transparent proxy with their proxy admin set directly as the admin
-        trancheToOffchainRewardManagerToSY[_tranche][_offchainRewardManager] = sy = address(
-            new TransparentUpgradeableProxy(implementation, PENDLE_PROXY_ADMIN, initData)
-        );
+        trancheToOffchainRewardManagerToSY[_tranche][_offchainRewardManager] =
+            sy = address(new TransparentUpgradeableProxy(implementation, PENDLE_PROXY_ADMIN, initData));
         emit SYDeployed(_tranche, sy, implementation);
     }
 

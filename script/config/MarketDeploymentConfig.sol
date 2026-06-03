@@ -191,13 +191,13 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Enable the Oracle Leg by setting the initial conversion rate to the sentinel conversion rate
-                        initialConversionRateWAD: 0,
-                        // https://app.redstone.finance/push-feeds/cUSD_FUNDAMENTAL/ethereumMultiFeed
-                        baseAssetToNavAssetOracle: 0x9A5a3c3Ed0361505cC1D4e824B3854De5724434A,
-                        // 48 hours
-                        stalenessThresholdSeconds: 48 hours
-                    })
+                    // Enable the Oracle Leg by setting the initial conversion rate to the sentinel conversion rate
+                    initialConversionRateWAD: 0,
+                    // https://app.redstone.finance/push-feeds/cUSD_FUNDAMENTAL/ethereumMultiFeed
+                    baseAssetToNavAssetOracle: 0x9A5a3c3Ed0361505cC1D4e824B3854De5724434A,
+                    // 48 hours
+                    stalenessThresholdSeconds: 48 hours
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0,
@@ -211,7 +211,10 @@ abstract contract MarketDeploymentConfig {
             ydmType: DeployScript.YDMType.AdaptiveCurve_V2,
             ydmSpecificParams: abi.encode(
                 DeployScript.AdaptiveCurveYDM_V2_Params({
-                    jtYieldShareAtZeroUtilWAD: 0.06e18, jtYieldShareAtTargetUtilWAD: 0.06e18, jtYieldShareAtFullUtilWAD: 0.18e18, maxAdaptationSpeedWAD: 0
+                    jtYieldShareAtZeroUtilWAD: 0.06e18,
+                    jtYieldShareAtTargetUtilWAD: 0.06e18,
+                    jtYieldShareAtFullUtilWAD: 0.18e18,
+                    maxAdaptationSpeedWAD: 0
                 })
             ),
             transferAgentAddress: address(0)
@@ -231,13 +234,13 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Enable the Oracle Leg by setting the initial conversion rate to the sentinel conversion rate
-                        initialConversionRateWAD: 0,
-                        // https://app.redstone.finance/app/feeds/ethereum-mainnet/nusd_fundamental/
-                        baseAssetToNavAssetOracle: 0x5e7281f74e74D76347f0b8f4a36Fd3cb29c19d95,
-                        // Updates to this oracle are pushed every 12 hours, so we set the staleness threshold to 48 hours for safety
-                        stalenessThresholdSeconds: 48 hours
-                    })
+                    // Enable the Oracle Leg by setting the initial conversion rate to the sentinel conversion rate
+                    initialConversionRateWAD: 0,
+                    // https://app.redstone.finance/app/feeds/ethereum-mainnet/nusd_fundamental/
+                    baseAssetToNavAssetOracle: 0x5e7281f74e74D76347f0b8f4a36Fd3cb29c19d95,
+                    // Updates to this oracle are pushed every 12 hours, so we set the staleness threshold to 48 hours for safety
+                    stalenessThresholdSeconds: 48 hours
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0.005e18,
@@ -274,13 +277,13 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.apyUSD_ST_JT_SharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Enable the Oracle Leg by setting the initial conversion rate to the sentinel conversion rate
-                        initialConversionRateWAD: 0,
-                        // https://data.chain.link/feeds/ethereum/mainnet/apxusd-usd-exchange-rate
-                        baseAssetToNavAssetOracle: 0x651b101f72F82630cf59c68E6EE4305aFBd3B1F5,
-                        // Mirror sNUSD: updates pushed every 12 hours, staleness threshold set to 48 hours for safety
-                        stalenessThresholdSeconds: 48 hours
-                    })
+                    // Enable the Oracle Leg by setting the initial conversion rate to the sentinel conversion rate
+                    initialConversionRateWAD: 0,
+                    // https://data.chain.link/feeds/ethereum/mainnet/apxusd-usd-exchange-rate
+                    baseAssetToNavAssetOracle: 0x651b101f72F82630cf59c68E6EE4305aFBd3B1F5,
+                    // Mirror sNUSD: updates pushed every 12 hours, staleness threshold set to 48 hours for safety
+                    stalenessThresholdSeconds: 48 hours
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0,
@@ -294,7 +297,10 @@ abstract contract MarketDeploymentConfig {
             ydmType: DeployScript.YDMType.AdaptiveCurve_V2,
             ydmSpecificParams: abi.encode(
                 DeployScript.AdaptiveCurveYDM_V2_Params({
-                    jtYieldShareAtZeroUtilWAD: 0.15e18, jtYieldShareAtTargetUtilWAD: 0.15e18, jtYieldShareAtFullUtilWAD: 0.4e18, maxAdaptationSpeedWAD: 0
+                    jtYieldShareAtZeroUtilWAD: 0.15e18,
+                    jtYieldShareAtTargetUtilWAD: 0.15e18,
+                    jtYieldShareAtFullUtilWAD: 0.4e18,
+                    maxAdaptationSpeedWAD: 0
                 })
             ),
             transferAgentAddress: address(0)
@@ -314,13 +320,13 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Disable the Oracle Leg by setting the initial conversion rate to 1e18
-                        initialConversionRateWAD: 1e18,
-                        // Filler oracle address since the Oracle Leg is disabled
-                        baseAssetToNavAssetOracle: address(1),
-                        // Filler staleness threshold since the Oracle Leg is disabled
-                        stalenessThresholdSeconds: 86_400
-                    })
+                    // Disable the Oracle Leg by setting the initial conversion rate to 1e18
+                    initialConversionRateWAD: 1e18,
+                    // Filler oracle address since the Oracle Leg is disabled
+                    baseAssetToNavAssetOracle: address(1),
+                    // Filler staleness threshold since the Oracle Leg is disabled
+                    stalenessThresholdSeconds: 86_400
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0.005e18,
@@ -357,13 +363,13 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Disable the Oracle Leg by setting the initial conversion rate to 1e18
-                        initialConversionRateWAD: 1e18,
-                        // Filler oracle address since the Oracle Leg is disabled
-                        baseAssetToNavAssetOracle: address(1),
-                        // Filler staleness threshold since the Oracle Leg is disabled
-                        stalenessThresholdSeconds: 86_400
-                    })
+                    // Disable the Oracle Leg by setting the initial conversion rate to 1e18
+                    initialConversionRateWAD: 1e18,
+                    // Filler oracle address since the Oracle Leg is disabled
+                    baseAssetToNavAssetOracle: address(1),
+                    // Filler staleness threshold since the Oracle Leg is disabled
+                    stalenessThresholdSeconds: 86_400
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0,
@@ -400,10 +406,10 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_ERC20_ST_JT_ChainlinkToAdminOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalAssetsChainlinkToAdminOracleQuoterKernelParams({
-                        initialConversionRateWAD: 1e18,
-                        trancheAssetToReferenceAssetOracle: 0x8D51DBC85cEef637c97D02bdaAbb5E274850e68C,
-                        stalenessThresholdSeconds: 1800 // TODO
-                    })
+                    initialConversionRateWAD: 1e18,
+                    trancheAssetToReferenceAssetOracle: 0x8D51DBC85cEef637c97D02bdaAbb5E274850e68C,
+                    stalenessThresholdSeconds: 1800 // TODO
+                 })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0.05e18, // TODO
@@ -415,8 +421,8 @@ abstract contract MarketDeploymentConfig {
             liquidationUtilizationWAD: 1.1111e18, // TODO
             fixedTermDurationSeconds: 2 days, // TODO
             ydmType: DeployScript.YDMType.AdaptiveCurve_V2,
-            ydmSpecificParams: // TODO
-            abi.encode(
+            ydmSpecificParams: abi // TODO
+                .encode(
                 DeployScript.AdaptiveCurveYDM_V2_Params({
                     jtYieldShareAtZeroUtilWAD: 0.05e18,
                     jtYieldShareAtTargetUtilWAD: 0.05e18,
@@ -441,10 +447,10 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_ERC20_ST_JT_ChainlinkToAdminOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalAssetsChainlinkToAdminOracleQuoterKernelParams({
-                        initialConversionRateWAD: 1e18,
-                        trancheAssetToReferenceAssetOracle: 0x6DA10958c691454BE7eb5f3e3B91b5713e542b17,
-                        stalenessThresholdSeconds: 1800
-                    })
+                    initialConversionRateWAD: 1e18,
+                    trancheAssetToReferenceAssetOracle: 0x6DA10958c691454BE7eb5f3e3B91b5713e542b17,
+                    stalenessThresholdSeconds: 1800
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0.05e18,
@@ -532,7 +538,10 @@ abstract contract MarketDeploymentConfig {
             ydmType: DeployScript.YDMType.AdaptiveCurve_V2,
             ydmSpecificParams: abi.encode(
                 DeployScript.AdaptiveCurveYDM_V2_Params({
-                    jtYieldShareAtZeroUtilWAD: 0.06e18, jtYieldShareAtTargetUtilWAD: 0.06e18, jtYieldShareAtFullUtilWAD: 0.18e18, maxAdaptationSpeedWAD: 0
+                    jtYieldShareAtZeroUtilWAD: 0.06e18,
+                    jtYieldShareAtTargetUtilWAD: 0.06e18,
+                    jtYieldShareAtFullUtilWAD: 0.18e18,
+                    maxAdaptationSpeedWAD: 0
                 })
             ),
             transferAgentAddress: address(0)
@@ -552,13 +561,13 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Disable the Oracle Leg by setting the initial conversion rate to 1e18
-                        initialConversionRateWAD: 1e18,
-                        // Filler oracle address since the Oracle Leg is disabled
-                        baseAssetToNavAssetOracle: address(1),
-                        // Filler staleness threshold since the Oracle Leg is disabled
-                        stalenessThresholdSeconds: 86_400
-                    })
+                    // Disable the Oracle Leg by setting the initial conversion rate to 1e18
+                    initialConversionRateWAD: 1e18,
+                    // Filler oracle address since the Oracle Leg is disabled
+                    baseAssetToNavAssetOracle: address(1),
+                    // Filler staleness threshold since the Oracle Leg is disabled
+                    stalenessThresholdSeconds: 86_400
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0,
@@ -595,11 +604,11 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Disable the Oracle Leg by setting the initial conversion rate to 1e18
-                        initialConversionRateWAD: 1e18,
-                        baseAssetToNavAssetOracle: address(1),
-                        stalenessThresholdSeconds: 86_400
-                    })
+                    // Disable the Oracle Leg by setting the initial conversion rate to 1e18
+                    initialConversionRateWAD: 1e18,
+                    baseAssetToNavAssetOracle: address(1),
+                    stalenessThresholdSeconds: 86_400
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0.05e18, // TODO
@@ -611,8 +620,8 @@ abstract contract MarketDeploymentConfig {
             liquidationUtilizationWAD: 1.875e18, // TODO
             fixedTermDurationSeconds: 7 days, // TODO
             ydmType: DeployScript.YDMType.AdaptiveCurve_V2,
-            ydmSpecificParams: // TODO
-            abi.encode(
+            ydmSpecificParams: abi // TODO
+                .encode(
                 DeployScript.AdaptiveCurveYDM_V2_Params({
                     jtYieldShareAtZeroUtilWAD: 0.052e18,
                     jtYieldShareAtTargetUtilWAD: 0.052e18,
@@ -682,9 +691,7 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_Makina_ST_JT_MachineToAdminOracle_Kernel,
             enforceVaultSharesTransferWhitelist: false,
             kernelSpecificParams: abi.encode(
-                DeployScript.IdenticalMakinaSTMakinaJTKernelParams({
-                    makinaMachine: 0x6b006870C83b1Cd49E766Ac9209f8d68763Df721, initialConversionRateWAD: 1e18
-                })
+                DeployScript.IdenticalMakinaSTMakinaJTKernelParams({ makinaMachine: 0x6b006870C83b1Cd49E766Ac9209f8d68763Df721, initialConversionRateWAD: 1e18 })
             ),
             stSelfLiquidationBonusWAD: 0.03e18, // TODO
             stProtocolFeeWAD: 0.1e18,
@@ -695,8 +702,8 @@ abstract contract MarketDeploymentConfig {
             liquidationUtilizationWAD: 1.1111e18, // TODO
             fixedTermDurationSeconds: 2 days, // TODO
             ydmType: DeployScript.YDMType.AdaptiveCurve_V2,
-            ydmSpecificParams: // TODO
-            abi.encode(
+            ydmSpecificParams: abi // TODO
+                .encode(
                 DeployScript.AdaptiveCurveYDM_V2_Params({
                     jtYieldShareAtZeroUtilWAD: 0.07e18,
                     jtYieldShareAtTargetUtilWAD: 0.07e18,
@@ -755,11 +762,11 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Disable the Oracle Leg by setting the initial conversion rate to 1e18
-                        initialConversionRateWAD: 1e18,
-                        baseAssetToNavAssetOracle: address(1),
-                        stalenessThresholdSeconds: 86_400
-                    })
+                    // Disable the Oracle Leg by setting the initial conversion rate to 1e18
+                    initialConversionRateWAD: 1e18,
+                    baseAssetToNavAssetOracle: address(1),
+                    stalenessThresholdSeconds: 86_400
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0.05e18, // TODO
@@ -771,8 +778,8 @@ abstract contract MarketDeploymentConfig {
             liquidationUtilizationWAD: 1.1111e18, // TODO
             fixedTermDurationSeconds: 2 days, // TODO
             ydmType: DeployScript.YDMType.AdaptiveCurve_V2,
-            ydmSpecificParams: // TODO
-            abi.encode(
+            ydmSpecificParams: abi // TODO
+                .encode(
                 DeployScript.AdaptiveCurveYDM_V2_Params({
                     jtYieldShareAtZeroUtilWAD: 0.07e18,
                     jtYieldShareAtTargetUtilWAD: 0.07e18,
@@ -797,11 +804,11 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.MaplePoolV2_ST_JT_ExitSharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Disable the Oracle Leg by setting the initial conversion rate to 1e18
-                        initialConversionRateWAD: 1e18,
-                        baseAssetToNavAssetOracle: address(1),
-                        stalenessThresholdSeconds: 86_400
-                    })
+                    // Disable the Oracle Leg by setting the initial conversion rate to 1e18
+                    initialConversionRateWAD: 1e18,
+                    baseAssetToNavAssetOracle: address(1),
+                    stalenessThresholdSeconds: 86_400
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0,
@@ -838,13 +845,13 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.sUSDat_ST_JT_SharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Disable the Oracle Leg by setting the initial conversion rate to 1e18
-                        initialConversionRateWAD: 1e18,
-                        // Filler oracle address since the Oracle Leg is disabled
-                        baseAssetToNavAssetOracle: address(1),
-                        // Filler staleness threshold since the Oracle Leg is disabled
-                        stalenessThresholdSeconds: 86_400
-                    })
+                    // Disable the Oracle Leg by setting the initial conversion rate to 1e18
+                    initialConversionRateWAD: 1e18,
+                    // Filler oracle address since the Oracle Leg is disabled
+                    baseAssetToNavAssetOracle: address(1),
+                    // Filler staleness threshold since the Oracle Leg is disabled
+                    stalenessThresholdSeconds: 86_400
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0.05e18,
@@ -883,13 +890,13 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel,
             kernelSpecificParams: abi.encode(
                 DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                        // Disable the Oracle Leg by setting the initial conversion rate to 1e18 (USDC pegged at $1)
-                        initialConversionRateWAD: 1e18,
-                        // Filler oracle address since the Oracle Leg is disabled
-                        baseAssetToNavAssetOracle: address(1),
-                        // Filler staleness threshold since the Oracle Leg is disabled
-                        stalenessThresholdSeconds: 86_400
-                    })
+                    // Disable the Oracle Leg by setting the initial conversion rate to 1e18 (USDC pegged at $1)
+                    initialConversionRateWAD: 1e18,
+                    // Filler oracle address since the Oracle Leg is disabled
+                    baseAssetToNavAssetOracle: address(1),
+                    // Filler staleness threshold since the Oracle Leg is disabled
+                    stalenessThresholdSeconds: 86_400
+                })
             ),
             enforceVaultSharesTransferWhitelist: false,
             stSelfLiquidationBonusWAD: 0,
@@ -903,7 +910,10 @@ abstract contract MarketDeploymentConfig {
             ydmType: DeployScript.YDMType.AdaptiveCurve_V2,
             ydmSpecificParams: abi.encode(
                 DeployScript.AdaptiveCurveYDM_V2_Params({
-                    jtYieldShareAtZeroUtilWAD: 0.1e18, jtYieldShareAtTargetUtilWAD: 0.1e18, jtYieldShareAtFullUtilWAD: 0.3e18, maxAdaptationSpeedWAD: 0
+                    jtYieldShareAtZeroUtilWAD: 0.1e18,
+                    jtYieldShareAtTargetUtilWAD: 0.1e18,
+                    jtYieldShareAtFullUtilWAD: 0.3e18,
+                    maxAdaptationSpeedWAD: 0
                 })
             ),
             transferAgentAddress: address(0)
@@ -968,9 +978,7 @@ abstract contract MarketDeploymentConfig {
             kernelType: DeployScript.KernelType.Identical_Makina_ST_JT_MachineToAdminOracle_Kernel,
             enforceVaultSharesTransferWhitelist: false,
             kernelSpecificParams: abi.encode(
-                DeployScript.IdenticalMakinaSTMakinaJTKernelParams({
-                    makinaMachine: 0xC4fFab8540AC27E40D4e2930517aA711e9C00c5b, initialConversionRateWAD: 1e18
-                })
+                DeployScript.IdenticalMakinaSTMakinaJTKernelParams({ makinaMachine: 0xC4fFab8540AC27E40D4e2930517aA711e9C00c5b, initialConversionRateWAD: 1e18 })
             ),
             stSelfLiquidationBonusWAD: 0.01e18,
             stProtocolFeeWAD: 0,
@@ -983,7 +991,10 @@ abstract contract MarketDeploymentConfig {
             ydmType: DeployScript.YDMType.AdaptiveCurve_V2,
             ydmSpecificParams: abi.encode(
                 DeployScript.AdaptiveCurveYDM_V2_Params({
-                    jtYieldShareAtZeroUtilWAD: 0.2e18, jtYieldShareAtTargetUtilWAD: 0.2e18, jtYieldShareAtFullUtilWAD: 0.4e18, maxAdaptationSpeedWAD: 0
+                    jtYieldShareAtZeroUtilWAD: 0.2e18,
+                    jtYieldShareAtTargetUtilWAD: 0.2e18,
+                    jtYieldShareAtFullUtilWAD: 0.4e18,
+                    maxAdaptationSpeedWAD: 0
                 })
             ),
             transferAgentAddress: address(0)
@@ -1018,4 +1029,3 @@ abstract contract MarketDeploymentConfig {
         return string(abi.encodePacked("ROY-JT-", marketName));
     }
 }
-

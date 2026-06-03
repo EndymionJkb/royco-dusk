@@ -8,9 +8,8 @@ import { FundamentalStablecoinChainlinkOracleDeploymentConfig } from "../../../.
 import { MarketDeploymentConfig } from "../../../../script/config/MarketDeploymentConfig.sol";
 import { DeployFundamentalStablecoinChainlinkOracleScript } from "../../../../script/independent/DeployFundamentalStablecoinChainlinkOracle.s.sol";
 import { IRoycoFactory } from "../../../../src/interfaces/IRoycoFactory.sol";
-import {
-    Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel
-} from "../../../../src/kernels/Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel.sol";
+import { Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel } from
+    "../../../../src/kernels/Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel.sol";
 import { NAV_UNIT, TRANCHE_UNIT, toTrancheUnits, toUint256 } from "../../../../src/libraries/Units.sol";
 import { FundamentalStablecoinPeg_ERC4626_ChainlinkOracle_TestBase } from "../base/FundamentalStablecoinPeg_ERC4626_ChainlinkOracle_TestBase.t.sol";
 
@@ -48,7 +47,7 @@ contract stcUSD_stcUSD_Test is FundamentalStablecoinPeg_ERC4626_ChainlinkOracle_
             stAsset: STCUSD,
             jtAsset: STCUSD,
             initialFunding: 1_000_000_000e18 // 1B stcUSD — matches the chainlink-base sizing used by other oracle-backed markets
-        });
+         });
     }
 
     /// @notice Returns the Cap fundamental price oracle address from the deployed kernel
@@ -80,7 +79,9 @@ contract stcUSD_stcUSD_Test is FundamentalStablecoinPeg_ERC4626_ChainlinkOracle_
 
         marketConfig.kernelSpecificParams = abi.encode(
             DeployScript.IdenticalERC4626SharesToChainlinkOracleQuoterKernelParams({
-                initialConversionRateWAD: 0, baseAssetToNavAssetOracle: cUSDOracle, stalenessThresholdSeconds: 86_400
+                initialConversionRateWAD: 0,
+                baseAssetToNavAssetOracle: cUSDOracle,
+                stalenessThresholdSeconds: 86_400
             })
         );
 

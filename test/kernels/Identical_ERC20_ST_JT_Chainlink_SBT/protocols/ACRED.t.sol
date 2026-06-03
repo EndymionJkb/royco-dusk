@@ -27,7 +27,7 @@ contract ACRED_Test is Identical_ERC20_ST_JT_Chainlink_SBT_TestBase {
             stAsset: ACRED_TOKEN,
             jtAsset: ACRED_TOKEN,
             initialFunding: 500e6 // 500 ACRED (limited by whale balance across ~20 providers)
-        });
+         });
     }
 
     function _getChainlinkOracle() internal pure override returns (address) {

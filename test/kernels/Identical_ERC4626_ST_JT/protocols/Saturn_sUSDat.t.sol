@@ -40,14 +40,13 @@ contract Saturn_sUSDat_Test is DisabledChainlinkOracle_ERC4626_TestBase {
 
     /// @notice Returns the test configuration for sUSDat
     function getTestConfig() public pure override returns (TestConfig memory) {
-        return
-            TestConfig({
-                forkBlock: 24_843_711,
-                forkRpcUrlEnvVar: "MAINNET_RPC_URL",
-                stAsset: SUSDAT,
-                jtAsset: SUSDAT,
-                initialFunding: 1_000_000e18 // 1M sUSDat
-            });
+        return TestConfig({
+            forkBlock: 24_843_711,
+            forkRpcUrlEnvVar: "MAINNET_RPC_URL",
+            stAsset: SUSDAT,
+            jtAsset: SUSDAT,
+            initialFunding: 1_000_000e18 // 1M sUSDat
+         });
     }
 
     // ═══════════════════════════════════════════════════════════════════════════

@@ -17,7 +17,10 @@ contract PendleRoycoTrancheSY is PendleERC20SYUpgV2, MerklRewardAbstract__NoStor
      * @param _roycoTranche The address of the Royco tranche which constitutes the yield bearing token of this SY
      * @param _offchainRewardManager The address of the offchain reward manager (null address if none exists for this SY)
      */
-    constructor(address _roycoTranche, address _offchainRewardManager)
+    constructor(
+        address _roycoTranche,
+        address _offchainRewardManager
+    )
         PendleERC20SYUpgV2(_roycoTranche)
         MerklRewardAbstract__NoStorage(_offchainRewardManager)
     { }

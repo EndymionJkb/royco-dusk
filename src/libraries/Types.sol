@@ -105,4 +105,3 @@ enum TrancheType {
     SENIOR,
     JUNIOR
 }
-

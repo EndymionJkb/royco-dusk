@@ -113,10 +113,11 @@ abstract contract RoycoVaultTranche is IRoycoVaultTranche, RoycoBase, ERC20Pausa
 
         // Process the withdrawal from the Royco market
         // It is expected that the kernel transfers the assets directly to the receiver
-        claims =
-        (TRANCHE_TYPE() == TrancheType.SENIOR
+        claims = (
+            TRANCHE_TYPE() == TrancheType.SENIOR
                 ? IRoycoKernel(KERNEL).stRedeem(_shares, _receiver, false)
-                : IRoycoKernel(KERNEL).jtRedeem(_shares, _receiver, false));
+                : IRoycoKernel(KERNEL).jtRedeem(_shares, _receiver, false)
+        );
 
         // Burn shares after kernel processes redemption (kernel depends on pre-burn total supply)
         _burn(_owner, _shares);
@@ -182,10 +183,11 @@ abstract contract RoycoVaultTranche is IRoycoVaultTranche, RoycoBase, ERC20Pausa
 
         // Force process the withdrawal from the Royco market
         // It is expected that the kernel transfers the assets directly to the receiver
-        claims =
-        (TRANCHE_TYPE() == TrancheType.SENIOR
+        claims = (
+            TRANCHE_TYPE() == TrancheType.SENIOR
                 ? IRoycoKernel(KERNEL).stRedeem(_shares, _receiver, true)
-                : IRoycoKernel(KERNEL).jtRedeem(_shares, _receiver, true));
+                : IRoycoKernel(KERNEL).jtRedeem(_shares, _receiver, true)
+        );
 
         // Burn shares after kernel processes redemption
         // Bypass the balance update hook
@@ -238,10 +240,11 @@ abstract contract RoycoVaultTranche is IRoycoVaultTranche, RoycoBase, ERC20Pausa
     /// @inheritdoc IRoycoVaultTranche
     function convertToShares(TRANCHE_UNIT _assets) public view virtual override(IRoycoVaultTranche) returns (uint256 shares) {
         // Get the post-sync tranche state: applying NAV reconciliation.
-        NAV_UNIT navAssets =
-        (TRANCHE_TYPE() == TrancheType.SENIOR
+        NAV_UNIT navAssets = (
+            TRANCHE_TYPE() == TrancheType.SENIOR
                 ? IRoycoKernel(KERNEL).stConvertTrancheUnitsToNAVUnits(_assets)
-                : IRoycoKernel(KERNEL).jtConvertTrancheUnitsToNAVUnits(_assets));
+                : IRoycoKernel(KERNEL).jtConvertTrancheUnitsToNAVUnits(_assets)
+        );
         (AssetClaims memory trancheClaims, uint256 trancheTotalShares) = _previewPostSyncTrancheState();
         shares = _convertToShares(navAssets, trancheTotalShares, trancheClaims.nav, Math.Rounding.Floor);
     }
@@ -266,9 +269,8 @@ abstract contract RoycoVaultTranche is IRoycoVaultTranche, RoycoBase, ERC20Pausa
         if (_protocolFeeNAV == ZERO_NAV_UNITS) return (0, totalTrancheShares);
 
         // Calculate the shares to be minted to the protocol fee recipient and add it to the total tranche shares
-        totalTrancheShares += protocolFeeSharesMinted = _convertToShares(
-            _protocolFeeNAV, totalTrancheShares, (_totalTrancheNAV - _protocolFeeNAV), Math.Rounding.Floor
-        );
+        totalTrancheShares +=
+            protocolFeeSharesMinted = _convertToShares(_protocolFeeNAV, totalTrancheShares, (_totalTrancheNAV - _protocolFeeNAV), Math.Rounding.Floor);
     }
 
     /// =============================

@@ -37,7 +37,7 @@ contract MorphoV2_GauntletUSDCFrontier is DisabledChainlinkOracle_ERC4626_TestBa
             stAsset: GAUNTLET_USDC_FRONTIER_ADDRESS,
             jtAsset: GAUNTLET_USDC_FRONTIER_ADDRESS,
             initialFunding: 10_000_000e18 // 10m GauntletUSDCFrontier
-        });
+         });
     }
 
     // ═══════════════════════════════════════════════════════════════════════════

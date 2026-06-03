@@ -43,7 +43,7 @@ contract PendlePTcUSD_Test is YieldBearingERC20Chainlink_TestBase {
             stAsset: PT_CUSD,
             jtAsset: PT_CUSD,
             initialFunding: 1_000_000e18 // 1M PT-cUSD
-        });
+         });
     }
 
     // ═══════════════════════════════════════════════════════════════════════════

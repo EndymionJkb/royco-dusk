@@ -268,7 +268,7 @@ contract AdaptiveCurveYDM_V1 is IYDM {
 
         // Compute the coefficient based on the region of the curve that the market is currently in
         int256 coefficient = _normalizedDeltaFromTargetWAD < 0
-            ? WAD_INT - ((WAD_INT * WAD_INT) / int256(_steepnessWAD))  // 1 - 1/S if below the kink
+            ? WAD_INT - ((WAD_INT * WAD_INT) / int256(_steepnessWAD)) // 1 - 1/S if below the kink
             : int256(_steepnessWAD) - WAD_INT; // S - 1 if at or above the kink
 
         jtYieldShareWAD = uint256((((coefficient * _normalizedDeltaFromTargetWAD / WAD_INT) + WAD_INT) * int256(_jtYieldShareAtTargetWAD)) / WAD_INT);

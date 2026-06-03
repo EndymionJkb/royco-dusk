@@ -40,7 +40,7 @@ contract Ember_eEARN_Test is DisabledChainlinkOracle_ERC4626_TestBase {
             stAsset: EEARN_ADDRESS,
             jtAsset: EEARN_ADDRESS,
             initialFunding: 1_000_000_000e6 // 1B eEARN (6 decimals)
-        });
+         });
     }
 
     // ═══════════════════════════════════════════════════════════════════════════

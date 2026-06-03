@@ -40,7 +40,7 @@ contract Tokemak_autoUSD_Test is DisabledChainlinkOracle_ERC4626_TestBase {
             stAsset: AUTO_USD,
             jtAsset: AUTO_USD,
             initialFunding: 1_000_000e18 // 1M autoUSD
-        });
+         });
     }
 
     // ═══════════════════════════════════════════════════════════════════════════

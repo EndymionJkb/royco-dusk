@@ -48,14 +48,13 @@ contract reUSD_Test is AbstractKernelTestSuite {
 
     /// @notice Returns the test configuration for reUSD
     function getTestConfig() public pure override returns (TestConfig memory) {
-        return
-            TestConfig({
-                forkBlock: 24_187_000,
-                forkRpcUrlEnvVar: "MAINNET_RPC_URL",
-                stAsset: REUSD,
-                jtAsset: REUSD,
-                initialFunding: 1_000_000e18 // 1M reUSD
-            });
+        return TestConfig({
+            forkBlock: 24_187_000,
+            forkRpcUrlEnvVar: "MAINNET_RPC_URL",
+            stAsset: REUSD,
+            jtAsset: REUSD,
+            initialFunding: 1_000_000e18 // 1M reUSD
+         });
     }
 
     // ═══════════════════════════════════════════════════════════════════════════

@@ -49,10 +49,13 @@ contract Maple_syrupUSDC_Test is DisabledChainlinkOracle_ERC4626_TestBase {
 
     /// @notice Returns the test configuration for syrupUSDC
     function getTestConfig() public pure override returns (TestConfig memory) {
-        return
-            TestConfig({
-                forkBlock: 21_000_000, forkRpcUrlEnvVar: "MAINNET_RPC_URL", stAsset: SYRUP_USDC, jtAsset: SYRUP_USDC, initialFunding: 1_000_000_000e6
-            });
+        return TestConfig({
+            forkBlock: 21_000_000,
+            forkRpcUrlEnvVar: "MAINNET_RPC_URL",
+            stAsset: SYRUP_USDC,
+            jtAsset: SYRUP_USDC,
+            initialFunding: 1_000_000_000e6
+        });
     }
 
     // ═══════════════════════════════════════════════════════════════════════════

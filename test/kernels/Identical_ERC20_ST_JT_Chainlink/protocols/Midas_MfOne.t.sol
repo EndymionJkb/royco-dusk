@@ -46,7 +46,7 @@ contract MfOne_Test is YieldBearingERC20Chainlink_TestBase {
             stAsset: MFONE_TOKEN,
             jtAsset: MFONE_TOKEN,
             initialFunding: 1_000_000e18 // 1M mF-ONE
-        });
+         });
     }
 
     /// @notice Returns the chainlink oracle address for mF-ONE

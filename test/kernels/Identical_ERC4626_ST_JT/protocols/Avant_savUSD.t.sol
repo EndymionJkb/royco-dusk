@@ -40,7 +40,7 @@ contract savUSD_savUSD_Test is DisabledChainlinkOracle_ERC4626_TestBase {
             stAsset: SAVUSD,
             jtAsset: SAVUSD,
             initialFunding: 1_000_000e18 // 1M sAVUSD
-        });
+         });
     }
 
     // ═══════════════════════════════════════════════════════════════════════════

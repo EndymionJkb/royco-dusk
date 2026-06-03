@@ -40,14 +40,13 @@ contract Makina_DUSD_Test is YieldBearingERC4626_TestBase {
 
     /// @notice Returns the test configuration for DUSD
     function getTestConfig() public pure override returns (TestConfig memory) {
-        return
-            TestConfig({
-                forkBlock: 24_532_268,
-                forkRpcUrlEnvVar: "MAINNET_RPC_URL",
-                stAsset: DUSD,
-                jtAsset: DUSD,
-                initialFunding: 1_000_000_000e18 // 1B DUSD
-            });
+        return TestConfig({
+            forkBlock: 24_532_268,
+            forkRpcUrlEnvVar: "MAINNET_RPC_URL",
+            stAsset: DUSD,
+            jtAsset: DUSD,
+            initialFunding: 1_000_000_000e18 // 1B DUSD
+         });
     }
 
     /// @notice Returns the initial USDC->USD conversion rate (in WAD precision)
@@ -67,7 +66,8 @@ contract Makina_DUSD_Test is YieldBearingERC4626_TestBase {
         // Override initial conversion rate for testing
         marketConfig.kernelSpecificParams = abi.encode(
             DeployScript.IdenticalMakinaSTMakinaJTKernelParams({
-                makinaMachine: 0x6b006870C83b1Cd49E766Ac9209f8d68763Df721, initialConversionRateWAD: _getInitialConversionRate()
+                makinaMachine: 0x6b006870C83b1Cd49E766Ac9209f8d68763Df721,
+                initialConversionRateWAD: _getInitialConversionRate()
             })
         );
 

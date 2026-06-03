@@ -120,17 +120,16 @@ abstract contract EntryPointDeploymentConfig {
     /// @dev Pushes a tranche with the default 5-minute deposit/redemption delays and
     ///      `REMAINING_LPS` as the yield recipient.
     function _addTrancheWithDefaultDelays(EntryPointConfig storage _cfg, address _tranche) internal {
-        _cfg.tranches
-            .push(
-                TrancheInitConfig({
-                    tranche: _tranche,
-                    config: IRoycoEntryPoint.TrancheConfig({
-                        enabled: true,
-                        yieldRecipient: IRoycoEntryPoint.AccruedYieldRecipient.PROTOCOL,
-                        depositDelaySeconds: DEFAULT_DEPOSIT_DELAY,
-                        redemptionDelaySeconds: DEFAULT_REDEMPTION_DELAY
-                    })
+        _cfg.tranches.push(
+            TrancheInitConfig({
+                tranche: _tranche,
+                config: IRoycoEntryPoint.TrancheConfig({
+                    enabled: true,
+                    yieldRecipient: IRoycoEntryPoint.AccruedYieldRecipient.PROTOCOL,
+                    depositDelaySeconds: DEFAULT_DEPOSIT_DELAY,
+                    redemptionDelaySeconds: DEFAULT_REDEMPTION_DELAY
                 })
-            );
+            })
+        );
     }
 }

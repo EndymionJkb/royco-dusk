@@ -12,9 +12,8 @@ import { IRoycoVaultTranche } from "../src/interfaces/IRoycoVaultTranche.sol";
 import { IYDM } from "../src/interfaces/IYDM.sol";
 import { Identical_AA_IdleCDO_ST_JT_VirtualPriceOracle_Kernel } from "../src/kernels/Identical_AA_IdleCDO_ST_JT_VirtualPriceOracle_Kernel.sol";
 import { Identical_ERC20_ST_JT_ChainlinkToAdminOracle_Kernel } from "../src/kernels/Identical_ERC20_ST_JT_ChainlinkToAdminOracle_Kernel.sol";
-import {
-    Identical_ERC20_ST_JT_ChainlinkToAdminOracle_SoulBoundTrancheShares_Kernel
-} from "../src/kernels/Identical_ERC20_ST_JT_ChainlinkToAdminOracle_SoulBoundTrancheShares_Kernel.sol";
+import { Identical_ERC20_ST_JT_ChainlinkToAdminOracle_SoulBoundTrancheShares_Kernel } from
+    "../src/kernels/Identical_ERC20_ST_JT_ChainlinkToAdminOracle_SoulBoundTrancheShares_Kernel.sol";
 import { Identical_ERC4626_ST_JT_SharePriceToAdminOracle_Kernel } from "../src/kernels/Identical_ERC4626_ST_JT_SharePriceToAdminOracle_Kernel.sol";
 import { Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel } from "../src/kernels/Identical_ERC4626_ST_JT_SharePriceToChainlinkOracle_Kernel.sol";
 import { Identical_Makina_ST_JT_MachineToAdminOracle_Kernel } from "../src/kernels/Identical_Makina_ST_JT_MachineToAdminOracle_Kernel.sol";
@@ -562,7 +561,10 @@ contract DeployScript is Script, Create2DeployUtils, RolesConfiguration, MarketD
         RoleConfig memory transferAgentConfig = getRoleConfig(TRANSFER_AGENT_ROLE);
 
         roleAssignments[0] = IRoycoFactory.RoleAssignmentConfiguration({
-            role: ADMIN_PAUSER_ROLE, roleAdminRole: pauserConfig.adminRole, assignee: _addresses.pauserAddress, executionDelay: pauserConfig.executionDelay
+            role: ADMIN_PAUSER_ROLE,
+            roleAdminRole: pauserConfig.adminRole,
+            assignee: _addresses.pauserAddress,
+            executionDelay: pauserConfig.executionDelay
         });
 
         roleAssignments[1] = IRoycoFactory.RoleAssignmentConfiguration({
@@ -573,11 +575,17 @@ contract DeployScript is Script, Create2DeployUtils, RolesConfiguration, MarketD
         });
 
         roleAssignments[2] = IRoycoFactory.RoleAssignmentConfiguration({
-            role: SYNC_ROLE, roleAdminRole: syncConfig.adminRole, assignee: _addresses.syncRoleAddress, executionDelay: syncConfig.executionDelay
+            role: SYNC_ROLE,
+            roleAdminRole: syncConfig.adminRole,
+            assignee: _addresses.syncRoleAddress,
+            executionDelay: syncConfig.executionDelay
         });
 
         roleAssignments[3] = IRoycoFactory.RoleAssignmentConfiguration({
-            role: ADMIN_KERNEL_ROLE, roleAdminRole: kernelConfig.adminRole, assignee: _addresses.adminKernelAddress, executionDelay: kernelConfig.executionDelay
+            role: ADMIN_KERNEL_ROLE,
+            roleAdminRole: kernelConfig.adminRole,
+            assignee: _addresses.adminKernelAddress,
+            executionDelay: kernelConfig.executionDelay
         });
 
         roleAssignments[4] = IRoycoFactory.RoleAssignmentConfiguration({
@@ -632,7 +640,10 @@ contract DeployScript is Script, Create2DeployUtils, RolesConfiguration, MarketD
         });
 
         roleAssignments[11] = IRoycoFactory.RoleAssignmentConfiguration({
-            role: DEPLOYER_ROLE, roleAdminRole: deployerConfig.adminRole, assignee: _addresses.deployerAddress, executionDelay: deployerConfig.executionDelay
+            role: DEPLOYER_ROLE,
+            roleAdminRole: deployerConfig.adminRole,
+            assignee: _addresses.deployerAddress,
+            executionDelay: deployerConfig.executionDelay
         });
 
         roleAssignments[12] = IRoycoFactory.RoleAssignmentConfiguration({
@@ -1054,7 +1065,9 @@ contract DeployScript is Script, Create2DeployUtils, RolesConfiguration, MarketD
         returns (bytes memory)
     {
         IRoycoKernel.RoycoKernelInitParams memory kernelParams = IRoycoKernel.RoycoKernelInitParams({
-            initialAuthority: _factoryAddress, protocolFeeRecipient: _protocolFeeRecipient, stSelfLiquidationBonusWAD: _stSelfLiquidationBonusWAD
+            initialAuthority: _factoryAddress,
+            protocolFeeRecipient: _protocolFeeRecipient,
+            stSelfLiquidationBonusWAD: _stSelfLiquidationBonusWAD
         });
 
         if (_kernelType == KernelType.ReUSD_ST_ReUSD_JT) {
@@ -1174,7 +1187,11 @@ contract DeployScript is Script, Create2DeployUtils, RolesConfiguration, MarketD
     /// @param _factoryAddress The address of the factory
     /// @param _config The market deployment configuration
     /// @return The initialization data for the accountant proxy
-    function _buildAccountantInitializationData(address _ydmAddress, address _factoryAddress, MarketConfig memory _config)
+    function _buildAccountantInitializationData(
+        address _ydmAddress,
+        address _factoryAddress,
+        MarketConfig memory _config
+    )
         internal
         pure
         returns (bytes memory)
@@ -1202,7 +1219,9 @@ contract DeployScript is Script, Create2DeployUtils, RolesConfiguration, MarketD
     /// @return The initialization data for the senior tranche proxy
     function _buildSeniorTrancheInitializationData(address _factoryAddress, MarketConfig memory _config) internal pure returns (bytes memory) {
         IRoycoVaultTranche.RoycoTrancheInitParams memory trancheParams = IRoycoVaultTranche.RoycoTrancheInitParams({
-            name: _config.seniorTrancheName, symbol: _config.seniorTrancheSymbol, initialAuthority: _factoryAddress
+            name: _config.seniorTrancheName,
+            symbol: _config.seniorTrancheSymbol,
+            initialAuthority: _factoryAddress
         });
 
         return abi.encodeCall(RoycoSeniorTranche.initialize, (trancheParams));
@@ -1214,7 +1233,9 @@ contract DeployScript is Script, Create2DeployUtils, RolesConfiguration, MarketD
     /// @return The initialization data for the junior tranche proxy
     function _buildJuniorTrancheInitializationData(address _factoryAddress, MarketConfig memory _config) internal pure returns (bytes memory) {
         IRoycoVaultTranche.RoycoTrancheInitParams memory trancheParams = IRoycoVaultTranche.RoycoTrancheInitParams({
-            name: _config.juniorTrancheName, symbol: _config.juniorTrancheSymbol, initialAuthority: _factoryAddress
+            name: _config.juniorTrancheName,
+            symbol: _config.juniorTrancheSymbol,
+            initialAuthority: _factoryAddress
         });
 
         return abi.encodeCall(RoycoJuniorTranche.initialize, (trancheParams));

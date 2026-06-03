@@ -1822,9 +1822,8 @@ contract AccountantHandler is BaseTest {
         if (newSTNav > MAX_NAV) return;
 
         vm.prank(kernel);
-        try accountant.postOpSyncTrancheAccounting(
-            Operation.ST_DEPOSIT, NAV_UNIT.wrap(uint128(newSTNav)), NAV_UNIT.wrap(uint128(currentJTNav)), ZERO_NAV_UNITS
-        ) {
+        try accountant.postOpSyncTrancheAccounting(Operation.ST_DEPOSIT, NAV_UNIT.wrap(uint128(newSTNav)), NAV_UNIT.wrap(uint128(currentJTNav)), ZERO_NAV_UNITS)
+        {
             currentSTNav = newSTNav;
             _lastOpWasPreOp = false;
         } catch {
@@ -1840,9 +1839,8 @@ contract AccountantHandler is BaseTest {
         if (newJTNav > MAX_NAV) return;
 
         vm.prank(kernel);
-        try accountant.postOpSyncTrancheAccounting(
-            Operation.JT_DEPOSIT, NAV_UNIT.wrap(uint128(currentSTNav)), NAV_UNIT.wrap(uint128(newJTNav)), ZERO_NAV_UNITS
-        ) {
+        try accountant.postOpSyncTrancheAccounting(Operation.JT_DEPOSIT, NAV_UNIT.wrap(uint128(currentSTNav)), NAV_UNIT.wrap(uint128(newJTNav)), ZERO_NAV_UNITS)
+        {
             currentJTNav = newJTNav;
             _lastOpWasPreOp = false;
         } catch {
@@ -1878,9 +1876,8 @@ contract AccountantHandler is BaseTest {
         if (newJTNav < MIN_NAV) return;
 
         vm.prank(kernel);
-        try accountant.postOpSyncTrancheAccounting(
-            Operation.JT_REDEEM, NAV_UNIT.wrap(uint128(currentSTNav)), NAV_UNIT.wrap(uint128(newJTNav)), ZERO_NAV_UNITS
-        ) {
+        try accountant.postOpSyncTrancheAccounting(Operation.JT_REDEEM, NAV_UNIT.wrap(uint128(currentSTNav)), NAV_UNIT.wrap(uint128(newJTNav)), ZERO_NAV_UNITS)
+        {
             currentJTNav = newJTNav;
             _lastOpWasPreOp = false;
         } catch {
@@ -2101,7 +2098,15 @@ contract RoycoAccountantLLTVInvariantTest is BaseTest {
     // =========================================================================
 
     /// @notice Full deposit sequence: preOp -> deposit -> postOp maintains LLTV safety
-    function testFuzz_lltv_fullSTDepositSequence(uint256 initialST, uint256 initialJT, int256 preOpDeltaST, int256 preOpDeltaJT, uint256 depositAmount) public {
+    function testFuzz_lltv_fullSTDepositSequence(
+        uint256 initialST,
+        uint256 initialJT,
+        int256 preOpDeltaST,
+        int256 preOpDeltaJT,
+        uint256 depositAmount
+    )
+        public
+    {
         initialST = bound(initialST, 50e18, MAX_NAV / 8);
         initialJT = bound(initialJT, initialST, initialST * 2);
         preOpDeltaST = bound(preOpDeltaST, -int256(initialST / 4), int256(initialST / 4));

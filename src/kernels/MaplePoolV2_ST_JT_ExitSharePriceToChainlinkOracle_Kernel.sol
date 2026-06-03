@@ -112,8 +112,9 @@ contract MaplePoolV2_ST_JT_ExitSharePriceToChainlinkOracle_Kernel is Identical_E
         // Assert that the users have the proper permissions to execute this transfer
         // NOTE: The Maple pool's permission manager must be queried at runtime since it is mutable
         require(
-            IMaplePoolPermissionManager(IMaplePoolManager(MAPLE_POOL_MANAGER).poolPermissionManager())
-                .hasPermission(MAPLE_POOL_MANAGER, users, functionIdToCheck),
+            IMaplePoolPermissionManager(IMaplePoolManager(MAPLE_POOL_MANAGER).poolPermissionManager()).hasPermission(
+                MAPLE_POOL_MANAGER, users, functionIdToCheck
+            ),
             OPERATION_REJECTED_BY_MAPLE_PERMISSION_MANAGER()
         );
     }

@@ -203,7 +203,7 @@ contract RoycoEntryPoint is RoycoBase, IRoycoEntryPoint {
         request.shares = _shares;
         // If the redeeming LP receives the yield accrued, set to MAX_NAV_UNITS so that navAtExecutionTime is never greater, effectively disabling yield forfeiture
         request.navAtRequestTime =
-        (config.baseConfig.yieldRecipient != AccruedYieldRecipient.REDEEMING_LP ? IRoycoVaultTranche(_tranche).convertToAssets(_shares).nav : MAX_NAV_UNITS);
+            (config.baseConfig.yieldRecipient != AccruedYieldRecipient.REDEEMING_LP ? IRoycoVaultTranche(_tranche).convertToAssets(_shares).nav : MAX_NAV_UNITS);
         request.baseRequest = BaseRequest({
             tranche: _tranche,
             receiver: _receiver,

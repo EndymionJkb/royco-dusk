@@ -345,8 +345,9 @@ contract RoycoAccountant is IRoycoAccountant, RoycoBase {
         NAV_UNIT requiredJTAssets = totalCoveredExposure.mulDiv($.coverageWAD, WAD, Math.Rounding.Ceil);
         // Compute the surplus coverage currently provided by the junior tranche based on its currently remaining loss-absorption buffer
         // Also account for the effective dust tolerance required to preclude reverts due to rounding after JT redemptions
-        NAV_UNIT surplusJTAssets = state.jtEffectiveNAV.saturatingSub(requiredJTAssets)
-            .saturatingSub($.stNAVDustTolerance + $.jtNAVDustTolerance.mulDiv(betaWAD, WAD, Math.Rounding.Ceil));
+        NAV_UNIT surplusJTAssets = state.jtEffectiveNAV.saturatingSub(requiredJTAssets).saturatingSub(
+            $.stNAVDustTolerance + $.jtNAVDustTolerance.mulDiv(betaWAD, WAD, Math.Rounding.Ceil)
+        );
         if (surplusJTAssets == ZERO_NAV_UNITS) return (ZERO_NAV_UNITS, ZERO_NAV_UNITS, ZERO_NAV_UNITS);
 
         // Compute the total JT claim on NAV and preemptively return if zero
@@ -867,14 +868,14 @@ contract RoycoAccountant is IRoycoAccountant, RoycoBase {
     function _validateCoverageConfig(uint64 _coverageWAD, uint96 _betaWAD, uint256 _liquidationUtilizationWAD) internal pure {
         require(
             // Ensure that the coverage requirement is valid
-            (_coverageWAD >= MIN_COVERAGE_WAD) && (_coverageWAD <= MAX_COVERAGE_WAD) && 
-                // Ensure that beta is valid
-                // NOTE: Beta cannot exceed 1 because the junior tranche should never be in a more loss-prone investment than the senior tranche
-                (_betaWAD <= WAD) && 
-                // Ensure that JT withdrawals are not permanently bricked
-                (uint256(_coverageWAD).mulDiv(_betaWAD, WAD, Math.Rounding.Ceil) < WAD) && 
-                // Ensure that the liquidation utilization threshold can only be breached once the NAVs have experienced losses
-                (_liquidationUtilizationWAD > WAD),
+            (_coverageWAD >= MIN_COVERAGE_WAD) && (_coverageWAD <= MAX_COVERAGE_WAD)
+            // Ensure that beta is valid
+            // NOTE: Beta cannot exceed 1 because the junior tranche should never be in a more loss-prone investment than the senior tranche
+            && (_betaWAD <= WAD)
+            // Ensure that JT withdrawals are not permanently bricked
+            && (uint256(_coverageWAD).mulDiv(_betaWAD, WAD, Math.Rounding.Ceil) < WAD)
+            // Ensure that the liquidation utilization threshold can only be breached once the NAVs have experienced losses
+            && (_liquidationUtilizationWAD > WAD),
             INVALID_COVERAGE_CONFIG()
         );
     }

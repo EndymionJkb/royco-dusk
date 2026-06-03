@@ -23,3 +23,8 @@ output/
 
 # Claude output
 .claude
+
+analysis/
+archive/
+
+.DS_Store

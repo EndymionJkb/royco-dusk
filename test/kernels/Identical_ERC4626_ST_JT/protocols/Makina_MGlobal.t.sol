@@ -48,7 +48,7 @@ contract Makina_MGlobal_Test is YieldBearingERC4626_TestBase {
             stAsset: DMG,
             jtAsset: DMG,
             initialFunding: 1_000_000_000e18 // 1B DMG
-        });
+         });
     }
 
     /// @notice Returns the initial USDC→USD conversion rate (in WAD precision)

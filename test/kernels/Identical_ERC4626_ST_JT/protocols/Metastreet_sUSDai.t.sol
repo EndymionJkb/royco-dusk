@@ -49,7 +49,7 @@ contract Metastreet_sUSDai_Test is YieldBearingERC4626_TestBase {
             stAsset: SUSDAI,
             jtAsset: SUSDAI,
             initialFunding: 1_000_000_000e18 // 1B sUSDai
-        });
+         });
     }
 
     /// @notice Returns the initial USDai->USD conversion rate (in WAD precision)
