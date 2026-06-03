@@ -1,5 +1,10 @@
 # Royco Dawn [![CI](https://github.com/roycoprotocol/royco-dawn/actions/workflows/test.yml/badge.svg)](https://github.com/roycoprotocol/royco-dawn/actions/workflows/test.yml)
 
+> **This fork** adds a reference implementation of the Dusk senior-rate path on Balancer V3, for Royco review. The Dusk
+> code lives in [`src/dusk`](src/dusk) and [`test/dusk`](test/dusk); [`src/dusk/README.md`](src/dusk/README.md) is the
+> overview, and `forge test --match-path "test/dusk/*"` runs the suite. It is a reference implementation for review,
+> not a production-complete deployment.
+
 Dawn enables structured risk tranching for any yield source by splitting it into two distinct risk and return profiles: a junior and senior tranche. The junior tranche serves as first-loss capital in exchange for a risk premium paid by the senior tranche.
 
 ## Core Concepts
