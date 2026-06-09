@@ -24,6 +24,12 @@ adapters) and the convergence-proof program under analysis/convergence/.
 - Two artifact classes: records (00-review.md, docs/delivered-notion/, the ~/royco-dawn corpus)
   are immutable history and are never edited; references (the inventory, design-inputs.md, this
   file) are living documents, repaired in place with the change record in the commit message.
+- Branch note: this is the clamped-implementation branch. It adds the demand clamp (the integral
+  form Vhat = integral of min(D, N), per the paper Section 3.3 and 5.5) to the junior BPT
+  valuation. The convergence deliverables 01 and 02 under analysis/convergence/ describe the
+  PRE-clamp design on the reference-implementation branch; treat their bounds and uniqueness
+  results as the non-clamped baseline that the clamp work revisits, not as descriptions of this
+  branch's code.
 
 ## Analytical discipline
 
