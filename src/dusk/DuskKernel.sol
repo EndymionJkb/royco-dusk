@@ -16,7 +16,7 @@ import { Math } from "@openzeppelin/contracts/utils/math/Math.sol";
 
 /**
  * @title DuskKernel
- * @notice Reference implementation of the Royco Dusk "Design A" senior-rate path.
+ * @notice Reference implementation of the Royco Dusk senior-rate path.
  *
  * The senior tranche share token is a Balancer V3 WITH_RATE token, and this kernel is its rate provider. The design:
  *
