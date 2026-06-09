@@ -30,7 +30,9 @@ adapters) and the convergence-proof program under analysis/convergence/.
   PRE-clamp design on the reference-implementation branch; treat their bounds and uniqueness
   results as the non-clamped baseline that the clamp work revisits, not as descriptions of this
   branch's code.
-
+- The Royco Dusk paper (the build spec for the design): ~/royco-dusk-paper/royco_dusk_paper.pdf.
+  READ-ONLY sibling repo, kept current. Never modify anything under ~/royco-dusk-paper.
+  
 ## Analytical discipline
 
 - All numerical calculations use Python, shown or shipped so they are auditable. No mental
