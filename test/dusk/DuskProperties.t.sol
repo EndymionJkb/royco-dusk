@@ -8,7 +8,7 @@ import { NAV_UNIT, toNAVUnits, toUint256 } from "../../src/libraries/Units.sol";
 import { DuskTestBase } from "./DuskTestBase.t.sol";
 import { IGyroECLPPool } from "@balancer-labs/v3-interfaces/contracts/pool-gyro/IGyroECLPPool.sol";
 
-/// @notice Fuzz / property tests for the Dusk Design A prototype.
+/// @notice Fuzz / property tests for the Dusk prototype.
 contract DuskPropertiesTest is DuskTestBase {
     uint256 internal constant B_Q = 1000e18;
     uint256 internal constant B_S = 1000e18;

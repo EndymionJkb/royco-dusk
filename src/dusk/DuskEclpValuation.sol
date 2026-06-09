@@ -10,10 +10,10 @@ import { SafeCast } from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 
 /**
  * @title DuskEclpValuation
- * @notice Design A junior-BPT valuation `P_A(rate)` built on the REAL Balancer V3 Gyro E-CLP math (the pinned
+ * @notice The junior-BPT valuation `P_A(rate)` built on the REAL Balancer V3 Gyro E-CLP math (the pinned
  *         `lib/balancer-v3-monorepo` submodule), called directly.
  *
- * @dev Design A pricing chain (the senior share token is a Balancer WITH_RATE token, the Dusk kernel is its rate
+ * @dev Pricing chain (the senior share token is a Balancer WITH_RATE token, the Dusk kernel is its rate
  *      provider, and the senior rate enters the Gyro E-CLP invariant through the Vault's token-rate scaling):
  *
  *        liveBalances = [ b_q_raw * q_rate , b_s_raw * seniorRate ]      (toScaled18ApplyRateRoundDown == mulDown)
@@ -88,7 +88,7 @@ library DuskEclpValuation {
         return value / 1e20;
     }
 
-    // --------------------------------------------------------------------- Design A wrappers
+    // --------------------------------------------------------------------- valuation wrappers
 
     /**
      * @notice Live (scaled18) balances after rate scaling. token0 = quote, token1 = senior share. Rounds down
@@ -100,7 +100,7 @@ library DuskEclpValuation {
         live[1] = bSeniorRaw.mulDown(seniorRateWAD);
     }
 
-    /// @notice The full-pool fair TVL at external prices [1,1] and the given senior rate (Design A).
+    /// @notice The full-pool fair TVL at external prices [1,1] and the given senior rate.
     function poolTvlAtRate(
         uint256 bQuoteRaw,
         uint256 quoteRateWAD,
