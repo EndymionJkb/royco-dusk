@@ -24,7 +24,9 @@ adapters) and the convergence-proof program under analysis/convergence/.
 - Two artifact classes: records (00-review.md, docs/delivered-notion/, the ~/royco-dawn corpus)
   are immutable history and are never edited; references (the inventory, design-inputs.md, this
   file) are living documents, repaired in place with the change record in the commit message.
-
+- The Royco Dusk paper (the build spec for the design): ~/royco-dusk-paper/royco_dusk_paper.pdf.
+  READ-ONLY sibling repo, kept current. Never modify anything under ~/royco-dusk-paper.
+  
 ## Analytical discipline
 
 - All numerical calculations use Python, shown or shipped so they are auditable. No mental
