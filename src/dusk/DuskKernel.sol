@@ -22,7 +22,8 @@ import { Math } from "@openzeppelin/contracts/utils/math/Math.sol";
  *
  *   1. SYNC/REFRESH (`sync`): solves the NAV fixed point `x = F(P_A(x / N))` by integer bisection and writes the solved
  *      senior rate to a cache. `F` is the REAL Royco waterfall (`RoycoAccountant.previewSyncTrancheAccounting(...)`)
- *      and `P_A` is the REAL Gyro E-CLP fair value (`DuskEclpValuation`). The cache holds the result of an
+ *      and `P_A` is the REAL Gyro E-CLP fair value (`DuskEclpValuation`) with the senior demand capped at the supply
+ *      `N` (the integral-form clamp; see `DuskEclpValuation.clampedPoolTvlAtRate`). The cache holds the result of an
  *      in-transaction solve, NOT a value carried over from an earlier transaction: production drives `sync` from the
  *      before-swap / before-add / before-remove hooks (`DuskRateRefreshHook`) against a LIVE senior NAV, so the rate
  *      the operation consumes is solved in that operation's own transaction. A rate carried over from an earlier
@@ -339,10 +340,23 @@ contract DuskKernel is IRateProvider, AccessManaged {
 
     // ============================================================ P_A and the fixed-point map
 
-    /// @notice `P_A(rate)`: the junior tranche raw BPT NAV at the given senior rate (real Gyro fair value).
+    /**
+     * @notice `P_A(rate)`: the junior tranche raw BPT NAV at the given senior rate (real Gyro fair value), with the
+     *         senior demand capped at the supply `N` in the integral form (the clamp; see
+     *         `DuskEclpValuation.clampedPoolTvlAtRate`). `N` is the same `totalSeniorShareSupply` the solve divides by
+     *         in `residualAt`, frozen for the duration of a sync by `_refreshConfigFromSource`.
+     */
     function previewJuniorRawNav(uint256 seniorRateWAD) public view returns (uint256) {
-        return DuskEclpValuation.juniorRawNav(
-            _cfg.bQuoteRaw, _cfg.quoteRateWAD, _cfg.bSeniorRaw, seniorRateWAD, _cfg.juniorBpt, _cfg.bptTotalSupply, _params, _derived
+        return DuskEclpValuation.juniorRawNavClamped(
+            _cfg.bQuoteRaw,
+            _cfg.quoteRateWAD,
+            _cfg.bSeniorRaw,
+            seniorRateWAD,
+            _cfg.totalSeniorShareSupply,
+            _cfg.juniorBpt,
+            _cfg.bptTotalSupply,
+            _params,
+            _derived
         );
     }
 
