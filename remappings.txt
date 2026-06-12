@@ -2,3 +2,4 @@ lib/Pendle-SY-Public/:@openzeppelin/contracts/=lib/openzeppelin-contracts-v4/con
 @balancer-labs/v3-interfaces/=lib/balancer-v3-monorepo/pkg/interfaces/
 @balancer-labs/v3-pool-gyro/=lib/balancer-v3-monorepo/pkg/pool-gyro/
 @balancer-labs/v3-solidity-utils/=lib/balancer-v3-monorepo/pkg/solidity-utils/
+@chainlink/contracts/src/v0.8/shared/interfaces/=src/interfaces/external/chainlink/
