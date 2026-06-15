@@ -35,6 +35,8 @@ The senior rate enters the junior BPT value exactly once, through Balancer's tok
   remove.
 - `DuskCoverageLib.sol`: the diagnostic self-support value `V_S` (reporting only).
 - `DuskLiveCompositionLib.sol`: read-only live-vs-fair composition diagnostics.
+- `DuskRedemptionExecutor.sol`: the redemption (withdrawal) recursion sizing (the second fixed point): the entitlement,
+  the senior-value fraction `rho`, the cleaning series, and the single-asset remove.
 - `interfaces/`: the rate provider, the pool-state source, and the senior NAV source.
 - `../../test/dusk/`: the suite, including the stale-rate drain regression and the self-coverage tests.
 
